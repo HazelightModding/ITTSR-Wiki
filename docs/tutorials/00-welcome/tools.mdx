@@ -6,13 +6,42 @@ import {YouTube} from 'mdx-embed';
 
 # 🔧 Tools
 
-We have several tools you can use that makes practicing the game a lot easier. Let's start with the dev menu.
+We have several tools you can use that makes practicing the game a lot easier.
 
 :::note
 Keep in mind that only PC has access to these tools, there's no way to use any of these on consoles.
 :::
 
+## Mod Launcher
+
+ITT Launcher helps setup of all other tools for you, and makes modding significantly easier.
+It can be downloaded [here](https://github.com/TurtleDSR/ITT-Launcher/releases/latest)
+
+### Installation
+
+Here's a video showing the process. A step by step guide is also written below.
+
+<YouTube youTubeId="e-4cZE0IST0" />
+<br />
+
+Download ITT-launcher.zip
+
+![](img/itt-launcher-download.png)
+
+Extract the archive to whatever location works for you
+
+![](img/itt-launcher-extract.png)
+
+You can run the program by double clicking on *ITT-launcher* marked with *Application*
+
+![](img/itt-launcher-run.png)
+
 ## Dev Menu
+
+:::note
+ITT Launcher automatically launches the game with -devmenu and -dx12 arguments.
+This manual setup is only necessary if you launch through your original platform. This can cause strange behavior with mods if you aren't careful.
+:::
 
 To access the dev menu, you're gonna need to launch *It Takes Two* with the `-devmenu` command line argument.
 There are multiple ways to do this, depending on where you bought your game.
@@ -31,7 +60,7 @@ Under the **ADVANCED LAUNCH OPTIONS** tab, add `-devmenu` into the command line 
 
 ![](img/devmenuOrigin.png)
 
-### EA Launcher
+### EA Launcher / Xbox Gamepass
 
 Right click *It Takes Two* and select `View properties`\
 Add `-devmenu` into the advanced launch options.
@@ -39,27 +68,6 @@ Add `-devmenu` into the advanced launch options.
 :::caution TODO:
 Get EA Launcher screenshots for this!!
 :::
-
-### Other
-
-:::caution
-THIS NEEDS CONFIRMATION
-:::
-
-If you have the game through the Xbox Game Pass, there doesn't seem to be anywhere you can set a command line argument.
-However, we can try doing it the good old fashioned way.
-
-<Table>
-![](img/devmenuOther.png)
-
-- Find your *It Takes Two* installation directory
-- Navigate to `ItTakesTwo\Nuts\Binaries\Win64`
-- Right click `ItTakesTwo.exe` and click `Create shortcut`
-- Right click the shortcut that was just created, and click `Properties`
-- At the end of the `Target:` box, add `-devmenu`\
-\
-And you should be good to launch the game!
-</Table>
 
 ### How to open the dev menu
 
@@ -86,82 +94,14 @@ Speedtools is an angelscript mod that lets you:
 
 There are two ways to install speedtools. Let's start with the easiest one:
 
-### Automatic
+### Installation
 
-This uses the [Angelscript Mod Installer](https://github.com/Lemuura/ITTAS-Installer/releases/) to install speedtools. Glint has a video that covers how to install and what you can do with speedtools here:
+:::caution TODO:
+Update video to use ITT-launcher instead of ITTAS Installer!!
+:::
+This uses the [Mod Launcher](/docs/tutorials/welcome/tools#mod-launcher) to install speedtools. Attached is a video that covers how to install and what you can do with speedtools here:
 <YouTube youTubeId="G3F9VngySME"/>
-
-:::caution
-INSERT INFO ABOUT AUTOMATIC INSTALLATION HERE
-:::
-
-### Manual
-#### Installation
-Here's how to manually install the latest version of speedtools yourself.
-First things first, you're going to want the latest version of speedtools, which you can find [here](https://github.com/Lemuura/It-Takes-Two-Mods/releases).
-
-Navigate to your It Takes Two installation folder. In steam for example, you can find this folder by right clicking It Takes Two, select Manage then Browse Local Files. Once you have found your installation folder, find the `ItTakesTwo\Nuts\Script` folder.
-
-Open the Speedtools.zip file you downloaded earlier, and inside it you will find 3 folders: Rice, Speed and Vino. Drag these into the Script folder you just opened up, and click "Replace the files in the destination" when that prompt shows up.
-
-Next, if you have a file called `PrecompiledScript.Cache` in your Script folder, either delete it or create a new folder called `PrecompiledScript` and move it in there. Moving or deleting this file forces the game to compile the entire script folder when the game starts, letting you use speedtools.
-
-#### Settings
-
-If you want to change the speedtools settings, open the `Speed` folder and open `SpeedSettings.as` in a text editor. Inside this file you should see the following lines of code: 
-```
-const bool SpeedToolsActiveOnLaunch = false;
-
-const FName SaveState1 = ActionNames::SwingAttach;
-const FName SaveState2 = ActionNames::FindOtherPlayer;
-const FName LoadState1 = ActionNames::MovementSprintToggle;
-const FName LoadState2 = ActionNames::SwingAttach;
-const FName TeleportOther1 = ActionNames::Cancel;
-const FName TeleportOther2 = ActionNames::FindOtherPlayer;
-```
-
-Change `SpeedToolsActiveOnLaunch` to true if you want speedtools to be active when you launch the game. If it's set to false, you will have to enable it in the dev menu functions.
-
-The other settings indicate the first and second input you're going to need to do to do these actions.
-Here's a list of ActionNames you can choose from, as well as their default actual keybinds:
-```
-"ActionNames::MovementSprintToggle"         Default keybind: Caps Lock
-"ActionNames::MovementJump"                 Default keybind: Space
-"ActionNames::MovementDash"                 Default keybind: Left Shift
-"ActionNames::MovementCrouch"               Default keybind: Ctrl
-"ActionNames::InteractionTrigger"           Default keybind: E
-"ActionNames::SwingAttach"                  Default keybind: F
-"ActionNames::WeaponFire"                   Default keybind: Left Mouse Button
-"ActionNames::WeaponAim"                    Default keybind: Right Mouse Button
-"ActionNames::FindOtherPlayer"              Default keybind: Middle Mouse Button
-"ActionNames::Cancel"                       Default keybind: Q
-"ActionNames::GUIOk"                        Default keybind: Enter
-"ActionNames::MusicFlyingTightTurnRight"    Default keybind: C
-```
-
-:::info NOTE
-Down the line I will probably change the settings file to be more user friendly for manual editing. I would highly suggest using the Mod Manager to easily set your keybinds for speedtools. As of right now there's no way to add manual keybinds (e.g. F1 or H), and we have to use the predefined ActionNames.
-:::
-
-#### How to view volumes
-To let you view volumes (things like checkpoint triggers, death planes, invisible walls etc), you're going to need to edit the Engine.ini file. To find the Engine.ini file, paste this into the address bar of windows explorer: `%localappdata%\ItTakesTwo\Saved\Config\WindowsNoEditor`
-
-![](img/engineIniLocation.png)
-
-Then open the Engine.ini file here in a text editor, and add the following:
-```
-[/script/engine.renderersettings]
-r.ForceDebugViewModes=1
-```
-
-I usually add this to the top of the file, but it doesn't really matter where you add it, as long as you keep an empty line between this and the next and previous section.
-The file should look something like this:
-
-![](img/engineIni.png)
-
-:::tip NOTE
-The extra D3D12 lines you see in the screenshot is added to improve FPS rates and consistency. For more information about DX12 and ITT, go here. TODO: INSERT LINK
-:::
+<br />
 
 ### How to use speedtools
 
@@ -182,7 +122,7 @@ To do this, open the dev menu, and head to the functions tab. Hover over the "Sh
 To show volumes, either click the "Show_Volumes" button in the dev menu, or use your keybind.
 
 :::info NOTE
-If you can't see any volumes, refer to the [How to view volumes](/docs/tutorials/welcome/tools#how-to-view-volumes) section above.
+If you can't see any volumes, refer to the [Install DX12](/docs/tutorials/welcome/tools#dx12) section
 :::
 
 There are a lot of different volumes, and you can distinguish most of them by their colour:
@@ -208,3 +148,31 @@ This feature is pretty self explanatory, but it's extremely useful for practicin
 
 You can swap the control input of either character by clicking the "SwapControllers" button in the functions tab of the dev menu. Note that this only works in local.
 
+## DX12
+
+DX12 is a framerate and load optimization. It makes framerate much more stable, and is generally able to get machines running at 120fps on low settings.
+
+### Installation
+
+DX12 can be installed with the [Mod Launcher](/docs/tutorials/welcome/tools#mod-launcher).
+
+Route to the *Tools* tab and click on *Install DX12/Shaders*. **Make sure to follow the instructions it gives you.**
+
+![](img/dx12-tools-button.png)
+
+## Reshade
+
+Reshade is used to make certain OOB skips easier to navigate for Any%.
+:::caution warning:
+There is only one run legal shader. Do not do runs with any other shaders than the one provided via this installation guide.
+:::
+
+### Installation
+
+You can install reshade and the custom shader to your game via the [Mod Launcher](/docs/tutorials/welcome/tools#mod-launcher).
+
+Similarly to [DX12](/docs/tutorials/welcome/tools#dx12), install Reshade through the *Tools* tab with the *Install Reshade* button.
+
+![](img/reshade-tools-button.png)
+
+When you launch *It Takes Two*, you will be able to press \\ on your keyboard to open the *Reshade* menu. You can now set things to your liking. 
